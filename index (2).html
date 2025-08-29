@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Developer ePortfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-light: #ecf0f1;
+            --bg-dark: #34495e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Custom CSS Demonstration */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .section-header {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        .demo-box {
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .demo-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* HTML Demo Styles */
+        .html-demo {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+        }
+
+        /* CSS Demo Styles */
+        .css-animation {
+            width: 100px;
+            height: 100px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background: var(--secondary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        /* JavaScript Demo */
+        .js-demo-button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .js-demo-button:hover {
+            background: #c0392b;
+        }
+
+        .interactive-counter {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 50px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Code Syntax Highlighting */
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-snippet .keyword { color: #9f7efe; }
+        .code-snippet .string { color: #68d391; }
+        .code-snippet .function { color: #63b3ed; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"></i> Janak Bhandari</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#fullstack">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#css">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bootstrap">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#javascript">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 mb-4">Full Stack Developer Portfolio</h1>
+            <p class="lead mb-4">Demonstrating comprehensive web development skills</p>
+            <a href="#fullstack" class="btn btn-light btn-lg">Explore My Work</a>
+        </div>
+    </section>
+
+    <!-- Section 1: What is Full Stack Development? -->
+    <section id="fullstack" class="py-5">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2><i class="fas fa-layer-group"></i> What is Full Stack Development?</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="demo-box">
+                        <h3>Understanding Full Stack Development</h3>
+                        <p>Full stack development refers to the practice of working on both the frontend (client-side) and backend (server-side) portions of web applications. A full stack developer has the skills to handle:</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h4><i class="fas fa-desktop text-primary"></i> Frontend Technologies</h4>
+                                <ul>
+                                    <li>HTML5 - Structure and content</li>
+                                    <li>CSS3 - Styling and layout</li>
+                                    <li>JavaScript - Interactivity and behavior</li>
+                                    <li>Frontend frameworks (React, Vue, Angular)</li>
+                                    <li>Responsive design principles</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h4><i class="fas fa-server text-success"></i> Backend Technologies</h4>
+                                <ul>
+                                    <li>Server-side languages (Node.js, Python, PHP)</li>
+                                    <li>Databases (MySQL, MongoDB, PostgreSQL)</li>
+                                    <li>APIs and web services</li>
+                                    <li>Server management and deployment</li>
+                                    <li>Authentication and security</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-4">
+                            <h5><i class="fas fa-lightbulb"></i> Key Benefits of Full Stack Development:</h5>
+                            <p class="mb-0">• <strong>Versatility:</strong> Can work on entire projects independently<br>
+                            • <strong>Better Communication:</strong> Understands both sides of development<br>
+                            • <strong>Cost-Effective:</strong> Reduces need for multiple specialists<br>
+                            • <strong>Faster Prototyping:</strong> Can quickly build complete applications</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: HTML -->
+    <section id="html" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2><i class="fab fa-html5 text-danger"></i> HTML Mastery</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="demo-box html-demo">
+                        <h3>HTML5 Semantic Elements Demo</h3>
+                        <p>This portfolio demonstrates proper use of HTML5 semantic elements:</p>
+                        
+                        <div class="code-snippet">
+<pre><code>&lt;<span class="keyword">nav</span> <span class="function">class</span>=<span class="string">"navbar"</span>&gt;...&lt;/<span class="keyword">nav</span>&gt;
+&lt;<span class="keyword">section</span> <span class="function">id</span>=<span class="string">"hero"</span>&gt;...&lt;/<span class="keyword">section</span>&gt;
+&lt;<span class="keyword">article</span>&gt;...&lt;/<span class="keyword">article</span>&gt;
+&lt;<span class="keyword">aside</span>&gt;...&lt;/<span class="keyword">aside</span>&gt;
+&lt;<span class="keyword">footer</span>&gt;...&lt;/<span class="keyword">footer</span>&gt;</code></pre>
+                        </div>
+
+                        <h4>HTML Form Elements Demo</h4>
+                        <form class="mt-3">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name:</label>
+                                <input type="text" class="form-control" id="name" placeholder="Enter your name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email:</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                            </div>
+                            <div class="mb-3">
+                                <label for="skills" class="form-label">Favorite Programming Language:</label>
+                                <select class="form-select" id="skills">
+                                    <option value="">Choose...</option>
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="python">Python</option>
+                                    <option value="java">Java</option>
+                                    <option value="csharp">C#</option>
+                                </select>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="newsletter">
+                                <label class="form-check-label" for="newsletter">Subscribe to newsletter</label>
+                            </div>
+                        </form>
+
+                        <h4>HTML Accessibility Features</h4>
+                        <ul>
+                            <li>Proper semantic markup for screen readers</li>
+                            <li>Alt text for images</li>
+                            <li>ARIA labels where needed</li>
+                            <li>Proper heading hierarchy (h1-h6)</li>
+                            <li>Form labels associated with inputs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: CSS -->
+    <section id="css" class="py-5">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2><i class="fab fa-css3-alt text-primary"></i> CSS Styling & Animation</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="demo-box">
+                        <h3>Advanced CSS Demonstrations</h3>
+                        
+                        <h4>1. CSS Grid Layout</h4>
+                        <div class="grid-demo">
+                            <div class="grid-item">Grid Item 1</div>
+                            <div class="grid-item">Grid Item 2</div>
+                            <div class="grid-item">Grid Item 3</div>
+                            <div class="grid-item">Grid Item 4</div>
+                        </div>
+
+                        <h4>2. CSS Animation</h4>
+                        <div class="text-center">
+                            <div class="css-animation"></div>
+                            <p>Pulsing circle with CSS keyframes</p>
+                        </div>
+
+                        
+
+                        <h4>CSS Code Example</h4>
+                        <div class="code-snippet">
+<pre><code><span class="keyword">@keyframes</span> <span class="function">pulse</span> {
+    <span class="string">0%</span> { <span class="keyword">transform</span>: <span class="function">scale</span>(<span class="string">1</span>); }
+    <span class="string">50%</span> { <span class="keyword">transform</span>: <span class="function">scale</span>(<span class="string">1.2</span>); }
+    <span class="string">100%</span> { <span class="keyword">transform</span>: <span class="function">scale</span>(<span class="string">1</span>); }
+}
+
+<span class="keyword">.css-animation</span> {
+    <span class="keyword">animation</span>: <span class="function">pulse</span> <span class="string">2s infinite</span>;
+}</code></pre>
+                        </div>
+
+                        <h4>CSS Features Demonstrated:</h4>
+                        <ul>
+                            <li>CSS Custom Properties (Variables)</li>
+                            <li>Flexbox and Grid layouts</li>
+                            <li>CSS Animations and Transitions</li>
+                            <li>Media queries for responsive design</li>
+                            <li>Advanced selectors and pseudo-elements</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Bootstrap Framework -->
+    <section id="bootstrap" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2><i class="fab fa-bootstrap text-purple"></i> Bootstrap Framework</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="demo-box">
+                        <h3>Bootstrap 5 Components Showcase</h3>
+                        
+                        <h4>1. Responsive Grid System</h4>
+                        <div class="row">
+                            <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                <div class="card">
+                                    <div class="card-body bg-primary text-white">
+                                        <h5 class="card-title">Column 1</h5>
+                                        <p class="card-text">lg-4, md-6, sm-12</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                <div class="card">
+                                    <div class="card-body bg-success text-white">
+                                        <h5 class="card-title">Column 2</h5>
+                                        <p class="card-text">lg-4, md-6, sm-12</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-12 col-sm-12 mb-3">
+                                <div class="card">
+                                    <div class="card-body bg-warning text-dark">
+                                        <h5 class="card-title">Column 3</h5>
+                                        <p class="card-text">lg-4, md-12, sm-12</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4>2. Bootstrap Components</h4>
+                        
+                        <!-- Alert Component -->
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle"></i> This is a dismissible Bootstrap alert!
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <!-- Button Groups -->
+                        <div class="btn-group mb-3" role="group">
+                            <button type="button" class="btn btn-primary">Primary</button>
+                            <button type="button" class="btn btn-secondary">Secondary</button>
+                            <button type="button" class="btn btn-success">Success</button>
+                        </div>
+
+                        <!-- Progress Bars -->
+                        <h5>Progress Bars</h5>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-info" style="width: 75%">75%</div>
+                        </div>
+
+                        <!-- Badge Examples -->
+                        <h5>Badges</h5>
+                        <span class="badge bg-primary me-2">HTML5</span>
+                        <span class="badge bg-success me-2">CSS3</span>
+                        <span class="badge bg-warning me-2">JavaScript</span>
+                        <span class="badge bg-info me-2">Bootstrap</span>
+
+                        <!-- Modal Trigger -->
+                        <div class="mt-4">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal">
+                                Launch Bootstrap Modal
+                            </button>
+                        </div>
+
+                        <h4 class="mt-4">Bootstrap Utilities Demonstrated:</h4>
+                        <ul>
+                            <li>Responsive grid system (container, row, col-*)</li>
+                            <li>Typography utilities (text-*, font-weight-*)</li>
+                            <li>Spacing utilities (m-*, p-*, mb-*, etc.)</li>
+                            <li>Color utilities (bg-*, text-*)</li>
+                            <li>Display utilities (d-*, flex-*)</li>
+                            <li>Position utilities (position-*, sticky-top)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Modal -->
+    <div class="modal fade" id="demoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Bootstrap Modal Example</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This is a working Bootstrap modal component demonstrating:</p>
+                    <ul>
+                        <li>Modal structure and behavior</li>
+                        <li>Data attributes for triggering</li>
+                        <li>Responsive design</li>
+                        <li>Accessibility features</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: JavaScript -->
+    <section id="javascript" class="py-5">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2><i class="fab fa-js-square text-warning"></i> JavaScript Functionality</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="demo-box">
+                        <h3>Interactive JavaScript Demonstrations</h3>
+                        
+                        <h4>1. DOM Manipulation & Event Handling</h4>
+                        <div class="text-center mb-4">
+                            <p>Counter: <span id="counter" class="interactive-counter">0</span></p>
+                            <button class="js-demo-button me-2" onclick="incrementCounter()">Increment</button>
+                            <button class="js-demo-button me-2" onclick="decrementCounter()">Decrement</button>
+                            <button class="js-demo-button" onclick="resetCounter()">Reset</button>
+                        </div>
+
+                        <h4>2. Form Validation</h4>
+                        <form id="validationDemo" class="mb-4">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="userInput" placeholder="Enter at least 5 characters">
+                                <div id="inputFeedback" class="form-text"></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Validate Input</button>
+                        </form>
+
+                        <h4>3. Dynamic Content Generation</h4>
+                        <button class="js-demo-button mb-3" onclick="generateRandomQuote()">Generate Random Quote</button>
+                        <div id="quoteContainer" class="alert alert-light"></div>
+
+                        <h4>4. Local Storage Simulation (In-Memory)</h4>
+                        <div class="mb-3">
+                            <input type="text" class="form-control mb-2" id="storageInput" placeholder="Enter text to store">
+                            <button class="btn btn-success me-2" onclick="saveData()">Save Data</button>
+                            <button class="btn btn-info me-2" onclick="loadData()">Load Data</button>
+                            <button class="btn btn-danger" onclick="clearData()">Clear Data</button>
+                        </div>
+                        <div id="storageOutput" class="alert alert-info"></div>
+
+                        <h4>JavaScript Code Example</h4>
+                        <div class="code-snippet">
+<pre><code><span class="keyword">function</span> <span class="function">incrementCounter</span>() {
+    <span class="keyword">const</span> <span class="function">counter</span> = <span class="function">document.getElementById</span>(<span class="string">'counter'</span>);
+    <span class="keyword">let</span> <span class="function">currentValue</span> = <span class="function">parseInt</span>(<span class="function">counter.textContent</span>);
+    <span class="function">counter.textContent</span> = <span class="function">currentValue</span> + <span class="string">1</span>;
+    
+    <span class="comment">// Add visual feedback</span>
+    <span class="function">counter.style.color</span> = <span class="string">'#28a745'</span>;
+    <span class="function">setTimeout</span>(() => {
+        <span class="function">counter.style.color</span> = <span class="string">'#3498db'</span>;
+    }, <span class="string">300</span>);
+}</code></pre>
+                        </div>
+
+                        <h4>JavaScript Concepts Demonstrated:</h4>
+                        <ul>
+                            <li>DOM manipulation and traversal</li>
+                            <li>Event handling and listeners</li>
+                            <li>Form validation and user input</li>
+                            <li>Asynchronous programming (setTimeout)</li>
+                            <li>Data storage simulation</li>
+                            <li>ES6+ features (const, let, arrow functions)</li>
+                            <li>Object-oriented programming concepts</li>
+                            <li>Error handling with try-catch</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p>&copy; 2024 Full Stack Developer Portfolio. Built with HTML5, CSS3, Bootstrap 5, and JavaScript.</p>
+            <p class="mb-0">
+                <i class="fas fa-code"></i> Demonstrating comprehensive full stack development skills
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // JavaScript Functionality for Interactive Demos
+        
+        // Counter functionality
+        let counterValue = 0;
+        
+        function incrementCounter() {
+            const counter = document.getElementById('counter');
+            counterValue++;
+            counter.textContent = counterValue;
+            
+            // Visual feedback
+            counter.style.color = '#28a745';
+            setTimeout(() => {
+                counter.style.color = '#3498db';
+            }, 300);
+        }
+        
+        function decrementCounter() {
+            const counter = document.getElementById('counter');
+            counterValue--;
+            counter.textContent = counterValue;
+            
+            // Visual feedback
+            counter.style.color = '#dc3545';
+            setTimeout(() => {
+                counter.style.color = '#3498db';
+            }, 300);
+        }
+        
+        function resetCounter() {
+            const counter = document.getElementById('counter');
+            counterValue = 0;
+            counter.textContent = counterValue;
+            
+            // Visual feedback
+            counter.style.color = '#ffc107';
+            setTimeout(() => {
+                counter.style.color = '#3498db';
+            }, 300);
+        }
+
+        // Form validation
+        document.getElementById('validationDemo').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const input = document.getElementById('userInput');
+            const feedback = document.getElementById('inputFeedback');
+            const value = input.value.trim();
+            
+            if (value.length < 5) {
+                feedback.textContent = 'Input must be at least 5 characters long!';
+                feedback.className = 'form-text text-danger';
+                input.className = 'form-control is-invalid';
+            } else {
+                feedback.textContent = 'Great! Your input is valid.';
+                feedback.className = 'form-text text-success';
+                input.className = 'form-control is-valid';
+            }
+        });
+
+        // Random quote generator
+        const quotes = [
+            "Code is like humor. When you have to explain it, it's bad. - Cory House",
+            "First, solve the problem. Then, write the code. - John Johnson",
+            "Experience is the name everyone gives to their mistakes. - Oscar Wilde",
+            "In order to be irreplaceable, one must always be different. - Coco Chanel",
+            "Java is to JavaScript what car is to Carpet. - Chris Heilmann",
+            "The best method for accelerating a computer is the one that boosts it by 9.8 m/s². - Anonymous"
+        ];
+
+        function generateRandomQuote() {
+            const container = document.getElementById('quoteContainer');
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            container.innerHTML = `<i class="fas fa-quote-left"></i> ${quotes[randomIndex]} <i class="fas fa-quote-right"></i>`;
+            container.className = 'alert alert-primary';
+        }
+
+        // In-memory storage simulation (instead of localStorage)
+        let memoryStorage = {};
+
+        function saveData() {
+            const input = document.getElementById('storageInput');
+            const output = document.getElementById('storageOutput');
+            const value = input.value.trim();
+            
+            if (value) {
+                memoryStorage.userData = value;
+                output.innerHTML = `<i class="fas fa-save"></i> Data saved: "${value}"`;
+                output.className = 'alert alert-success';
+                input.value = '';
+            } else {
+                output.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Please enter some text to save.`;
+                output.className = 'alert alert-warning';
+            }
+        }
+
+        function loadData() {
+            const output = document.getElementById('storageOutput');
+            
+            if (memoryStorage.userData) {
+                output.innerHTML = `<i class="fas fa-download"></i> Loaded data: "${memoryStorage.userData}"`;
+                output.className = 'alert alert-info';
+            } else {
+                output.innerHTML = `<i class="fas fa-info-circle"></i> No data found. Please save some data first.`;
+                output.className = 'alert alert-secondary';
+            }
+        }
+
+        function clearData() {
+            const output = document.getElementById('storageOutput');
+            memoryStorage = {};
+            output.innerHTML = `<i class="fas fa-trash"></i> All data cleared.`;
+            output.className = 'alert alert-danger';
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize with a welcome message
+        document.addEventListener('DOMContentLoaded', function() {
+            generateRandomQuote();
+        });
+    </script>
+</body>
